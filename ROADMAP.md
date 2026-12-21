@@ -25,4 +25,4 @@
 
 - Nunca commitar `.env`, `outputs/`, videos baixados ou chaves de API.
 - Redes sociais podem exigir cookies ou login; preferir tentar sem cookies primeiro.
-- Para producao, rodar em Python 3.10+ e usar secrets do ambiente/infra, nao arquivo local.
+- Para producao, rodar em Python 3.11+ e usar secrets do ambiente/infra, nao arquivo local.

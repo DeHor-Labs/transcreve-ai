@@ -10,11 +10,11 @@ find_python() {
   if [ -n "${TRANSCREVEAI_PYTHON:-}" ]; then
     candidates=("$TRANSCREVEAI_PYTHON")
   else
-    candidates=(python3.14 python3.13 python3.12 python3.11 python3.10 python3)
+    candidates=(python3.14 python3.13 python3.12 python3.11 python3)
   fi
 
   for candidate in "${candidates[@]}"; do
-    if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)' >/dev/null 2>&1; then
+    if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' >/dev/null 2>&1; then
       command -v "$candidate"
       return 0
     fi
@@ -37,7 +37,7 @@ if [ -n "$repo" ]; then
   if [ -d "$repo/video_kb" ]; then
     cd "$repo"
     python_bin="$(find_python)" || {
-      echo "TranscreveAI requires Python 3.10+. Set TRANSCREVEAI_PYTHON to a compatible interpreter." >&2
+      echo "TranscreveAI requires Python 3.11+. Set TRANSCREVEAI_PYTHON to a compatible interpreter." >&2
       exit 127
     }
     exec "$python_bin" -m video_kb "$@"
@@ -57,7 +57,7 @@ fi
 if [ ! -x "$venv/bin/$tool_name" ] || [ "$(cat "$marker" 2>/dev/null || true)" != "$install_spec" ]; then
   mkdir -p "$cache_root"
   python_bin="$(find_python)" || {
-    echo "TranscreveAI requires Python 3.10+. Install Python 3.10+ or set TRANSCREVEAI_PYTHON." >&2
+    echo "TranscreveAI requires Python 3.11+. Install Python 3.11+ or set TRANSCREVEAI_PYTHON." >&2
     exit 127
   }
   "$python_bin" - "$cache_root/bootstrap.lock" "$venv" "$install_spec" "$marker" "$tool_name" <<'PY'

@@ -533,7 +533,7 @@ async def job_events(
                     break
                 try:
                     event = await asyncio.wait_for(queue.get(), timeout=5.0)
-                except asyncio.TimeoutError:
+                except TimeoutError:
                     continue
                 except Exception:  # noqa: BLE001
                     break

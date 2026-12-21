@@ -3,6 +3,20 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 versionamento conforme [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não publicado]
+
+### Mudança incompatível
+
+- O Python 3.10 deixou de ser suportado. O mínimo agora é o Python 3.11. O 3.10
+  saiu de suporte em outubro de 2026, e as versões corrigidas do `filelock`
+  exigem o 3.11. Quem ainda usa o 3.10 precisa atualizar o Python antes de
+  instalar a próxima versão.
+
+### Segurança
+
+- Dependências Python, do frontend e do plugin do Obsidian atualizadas para
+  versões sem alerta conhecido na auditoria do OSV.
+
 ## [1.0.0] - 2026-08-18
 
 Primeira versão publicada. O TranscreveAI transforma vídeo em dossiê
