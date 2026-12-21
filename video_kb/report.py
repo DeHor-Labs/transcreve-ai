@@ -1,6 +1,6 @@
 import re
 from collections.abc import Iterable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -160,7 +160,7 @@ def _format_upload_date(value: str) -> str:
         return f"{raw[:4]}-{raw[4:6]}-{raw[6:8]}"
     if raw.isdigit() and len(raw) >= 10:
         try:
-            return datetime.fromtimestamp(int(raw), tz=timezone.utc).date().isoformat()
+            return datetime.fromtimestamp(int(raw), tz=UTC).date().isoformat()
         except (OverflowError, OSError, ValueError):
             return raw
     return raw

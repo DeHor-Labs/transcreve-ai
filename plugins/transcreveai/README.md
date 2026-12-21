@@ -13,7 +13,7 @@ Start a new Codex thread after installing so Codex loads the bundled skills and 
 
 ## Runtime Requirements
 
-- Python 3.10+
+- Python 3.11+
 - `ffmpeg` and `ffprobe`
 - `tesseract`
 
@@ -38,7 +38,7 @@ Override the pinned install source only when intentionally testing another build
 export TRANSCREVEAI_INSTALL_SPEC='transcreve-ai[mcp,rag] @ git+https://github.com/DeHor-Labs/transcreve-ai.git@<commit-sha>'
 ```
 
-If your default `python3` is older than 3.10, install a newer Python or set:
+If your default `python3` is older than 3.11, install a newer Python or set:
 
 ```bash
 export TRANSCREVEAI_PYTHON=/path/to/python3.12

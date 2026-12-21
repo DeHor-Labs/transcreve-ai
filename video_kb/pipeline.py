@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .ai import (
@@ -460,7 +460,7 @@ class VideoKnowledgePipeline:
         # ------------------------------------------------------------------
         if _index_ok and _run_registered and source_hash:
             try:
-                finished_at = datetime.now(timezone.utc).isoformat()
+                finished_at = datetime.now(UTC).isoformat()
                 _index_ctx.update_run(  # type: ignore[union-attr]
                     run_id,
                     status="completed",

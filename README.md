@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/nikolasdehor/transcreve-ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/nikolasdehor/transcreve-ai/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-f5c542.svg"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3b82f6.svg">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3b82f6.svg">
   <img alt="CLI" src="https://img.shields.io/badge/interface-CLI-14b8a6.svg">
   <img alt="Status" src="https://img.shields.io/badge/status-alpha-64748b.svg">
 </p>
@@ -169,7 +169,7 @@ limitations.
 
 Recommended:
 
-- Python 3.10+ (`3.9` can run the current code, but some upstream tools already warn about deprecation)
+- Python 3.11+
 - `ffmpeg`
 - `yt-dlp`
 - `tesseract`
@@ -655,7 +655,7 @@ TranscreveAI is early but usable:
 - CLI is functional.
 - Local extraction works without AI.
 - AI transcription, visual notes and synthesis work when configured.
-- CI runs on Python 3.10, 3.11 and 3.12.
+- CI runs on Python 3.11, 3.12, 3.13 and 3.14.
 - Outputs are intentionally file-based for portability.
 
 See [ROADMAP.md](ROADMAP.md) for what comes next.
